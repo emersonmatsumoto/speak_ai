@@ -1,0 +1,25 @@
+[project]
+name = "speak-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "kokoro @ git+https://github.com/hexgrad/kokoro.git",
+    "rvc-python>=0.0.6",
+    "soundfile>=0.12.1",
+    "torch>=2.0.0",
+    "torchaudio",
+    "torchvision",
+    "numpy<2.0.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-gpu"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-gpu" }
+torchvision = { index = "pytorch-gpu" }
+torchaudio = { index = "pytorch-gpu" }
